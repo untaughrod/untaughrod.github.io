@@ -205,43 +205,48 @@ Deploys to GitHub Pages from `main` via `.github/workflows/deploy.yml`, which
 also re-runs every morning at 07:00 UTC to refresh the repo cards. Pages is
 already configured with **Source: GitHub Actions**.
 
-Currently live at **<https://untaughrod.github.io>**.
+Served at **<https://untaughrod.com>** once the migration below is complete;
+until then, at <https://untaughrod.github.io>.
 
 ## Migrating untaughrod.com
 
-The site is deliberately *not* yet on the custom domain. `untaughrod.com` still
-resolves to the old Google Sites host, and a Pages site with a custom domain
-set serves **only** at that domain — so shipping the CNAME before DNS moves
-would take the site offline everywhere rather than moving it.
+DNS is managed in Squarespace Domains. Don't push the `site` change in
+`astro.config.mjs` until step 3 has propagated: it feeds `canonical` and
+`og:image`, which would otherwise point at the old Google Sites host.
 
-When you're ready to switch, in this order:
+**1.** Verify the domain in your GitHub **profile** settings → **Pages → Add a
+domain**. Add the TXT record it gives you and keep it permanently; it helps
+prevent someone else claiming the domain.
 
-**1.** Add these records at your registrar and wait for them to propagate
-(`nslookup untaughrod.com` should return the GitHub addresses, not
-`198.49.23.x`):
+**2.** In this repo's **Settings → Pages → Custom domain**, enter
+`untaughrod.com` and save. This comes before DNS, as GitHub recommends. A
+`public/CNAME` file is not needed: GitHub ignores it for Actions deploys.
+Go straight on to step 3, because the github.io address may redirect to the
+custom domain from this point.
+
+**3.** In Squarespace DNS, remove the rule forwarding the apex to `www`, the old
+`@` A record(s) (`198.49.23.x`) and the `www` CNAME to
+`ghs.googlehosted.com`. Then add:
 
 ```text
 A     @    185.199.108.153
 A     @    185.199.109.153
 A     @    185.199.110.153
 A     @    185.199.111.153
-CNAME www  untaughrod.github.io.
+CNAME www  untaughrod.github.io
 ```
 
-**2.** Recreate `public/CNAME` containing one line:
+Leave any MX and email TXT records alone; they are independent of the website.
 
-```text
-untaughrod.com
-```
+**4.** Once `nslookup untaughrod.com` returns the GitHub addresses, push the
+`site` change.
 
-**3.** Change `site` in `astro.config.mjs` back to `https://untaughrod.com`, so
-`canonical` and the `og:image` URL follow the site to its real home.
+**5.** Tick **Enforce HTTPS** in the repo's Pages settings. It can take up to 24
+hours to become available.
 
-**4.** Push. Then in **Settings → Pages**, tick **Enforce HTTPS** once the
-certificate is issued — that can take up to an hour after DNS resolves.
+**6.** Disconnect the domain in Google Sites once the new site works.
 
-Your existing site stays up until step 1 propagates, so the visible downtime is
-just the propagation window.
+GitHub redirects `www.untaughrod.com` to `untaughrod.com` automatically.
 
 ## Accessibility and performance notes
 

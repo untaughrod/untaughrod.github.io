@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://untaughrod.github.io"><strong>View the site →</strong></a>
+  <a href="https://untaughrod.com"><strong>View the site →</strong></a>
 </p>
 
 ---
@@ -132,5 +132,5 @@ don't reuse the drawings.
 
 <p align="center">
   Made by <a href="https://github.com/untaughrod">untaughrod</a> ·
-  <a href="https://untaughrod.github.io">untaughrod.com</a>
+  <a href="https://untaughrod.com">untaughrod.com</a>
 </p>
