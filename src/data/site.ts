@@ -13,7 +13,7 @@ export const site = {
   title: 'Thales Medeiros — Designer who ships software',
   description:
     'Product designer, illustrator and 3D modeller building the tools he wanted to use. TypeScript, interface design, and things that move.',
-  email: 'untaughrod@gmail.com',
+  email: 'hello@untaughrod.com',
   social: {
     github: 'https://github.com/untaughrod',
     instagram: 'https://instagram.com/untaughrod',
